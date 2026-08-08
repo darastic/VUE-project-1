@@ -21,15 +21,13 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref} from 'vue'
 
 const name = ref('')
 const date = ref('')
 
 const emit = defineEmits([
   'Add-Task',
-  'Remove-Task',
-  'Update-Task'
 ])
 
 function AddValue() {
@@ -38,10 +36,5 @@ function AddValue() {
     taskdate: date.value
   })
 }
-function UpdateValue() {
-  emit('Update-Task', {
-    taskname: name.value,
-    taskdate: date.value
-  })
-}
+
 </script>

@@ -31,17 +31,12 @@ const taskdate = ref('')
 const type = ref('')
 const id = ref('')
 
+
 function addTask (data){
   taskname.value = data.taskname
   taskdate.value = data.taskdate
   id.value = Date.now()
   type.value = 'add'
-}
-function updateTask (data){
-  taskname.value = data.taskname
-  taskdate.value = data.taskdate
-  id.value = Date.now()
-  type.value = 'update'
 }
 
 </script>
@@ -90,11 +85,16 @@ button {
   font-weight: bold;
   border: none;
   padding: 12px;
+  margin-bottom: 32px;
   margin-right: 16px;
   border-radius: 10px;
   width: 128px;
   cursor: pointer;
 }
+button:active {
+  transform: scale(0.95);
+}
+
 h1 { margin-bottom: 5px; color: var(--primary)}
 .Outputcontainer__title {font-size: 24px; height:32px}
 .Header__text { font-style: italic; color: #94a3b8; margin-bottom: 10px; min-height: 40px; }
@@ -105,8 +105,6 @@ h1 { margin-bottom: 5px; color: var(--primary)}
 .Outputcontainer__container {
   display: flex;
   flex-direction: column-reverse;
-  gap: 16px;
-  padding: 32px 0;
 }
 
 .Outputcontainer__task {
@@ -120,6 +118,8 @@ h1 { margin-bottom: 5px; color: var(--primary)}
   display: flex;
   flex-direction: column;
 }
-.Outputcontainer__button {width: 32px; height:32px; align-self: flex-end}
+.Outputcontainer__container.container--button { display: flex; gap: 5px;   flex-direction: row; justify-content: right;  height:32px}
+
+.Outputcontainer__button {width: 32px; height:32px; padding:8px 8px}
 .Outputcontainer__text {height: 24px; font-size:18px}
 </style>
