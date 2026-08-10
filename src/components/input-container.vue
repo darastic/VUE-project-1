@@ -1,40 +1,39 @@
 <template>
-    <div class="Inputcontainer__container container--input">
-        <div class="Inputcontainer__input input--primary">
-            <input
-            type="text"
-            placeholder="Name:"
-            v-model="name"
-            >
-        </div>
-        <div class="Inputcontainer__input input--secondary">
-            <input
-            type="text"
-            placeholder="Date:"
-            v-model="date"
-            >
-        </div>
+  <div class="inputContainerContainer containerInput">
+    <div class="inputContainerInput inputPrimary">
+      <input
+        type="text"
+        placeholder="name:"
+        v-model="name"
+      >
     </div>
-    <div class="Inputcontainer__container container--button">
-        <button @click="AddValue" class="Inputcontainer__button button--success">ADD</button>
+    <div class="inputContainerInput inputSecondary">
+      <input
+        type="text"
+        placeholder="date:"
+        v-model="date"
+      >
     </div>
+  </div>
+  <div class="inputContainerContainer containerButton">
+    <button @click="addValue" class="inputContainerButton buttonSuccess">add</button>
+  </div>
 </template>
 
 <script setup>
-import { ref} from 'vue'
+import { ref } from 'vue'
 
 const name = ref('')
 const date = ref('')
 
 const emit = defineEmits([
-  'Add-Task',
+  'addTask',
 ])
 
-function AddValue() {
-  emit('Add-Task', {
-    taskname: name.value,
-    taskdate: date.value
+function addValue() {
+  emit('addTask', {
+    taskName: name.value,
+    taskDate: date.value
   })
 }
-
 </script>

@@ -1,40 +1,39 @@
 <template>
-  <div class="app-container">
-    <Header>
+  <div class="appContainer">
+    <headerContainer>
 
-    </Header>
-    <Inputcontainer
-    @Add-Task="addTask"
-    @Update-Task="updateTask"
+    </headerContainer>
+    <inputContainer
+      @addTask="addTask"
+      @updateTask="updateTask"
     >
-    </Inputcontainer>
-    <Outputcontainer
-    :taskname="taskname"
-    :taskdate="taskdate"
-    :type="type"
-    :id="id"
+    </inputContainer>
+    <outputContainer
+      :taskName="taskName"
+      :taskDate="taskDate"
+      :type="type"
+      :id="id"
     >
 
-    </Outputcontainer>
+    </outputContainer>
   </div>
 </template>
 
 <script setup>
 
-import Header from './components/header.vue';
-import Inputcontainer from './components/input-container.vue';
-import Outputcontainer from './components/output-container.vue';
-
+import headerContainer from './components/Header.vue';
+import inputContainer from './components/input-container.vue'; 
+import outputContainer from './components/output-container.vue';
 import { ref } from 'vue';
-const taskname = ref('')
-const taskdate = ref('')
+const taskName = ref('')
+const taskDate = ref('')
 const type = ref('')
 const id = ref('')
 
 
 function addTask (data){
-  taskname.value = data.taskname
-  taskdate.value = data.taskdate
+  taskName.value = data.taskName
+  taskDate.value = data.taskDate
   id.value = Date.now()
   type.value = 'add'
 }
@@ -53,7 +52,7 @@ body {
   justify-content: center;
   padding: 40px 20px;
 }
-.app-container {
+.appContainer {
   background: var(--card);
   padding: 2rem;
   border-radius: 20px;
@@ -71,7 +70,7 @@ input {
   color: white;
   border-width: 0;
 }
-.Inputcontainer__input {
+.inputContainerInput {
   max-width: 450px;
   margin: 8px 0;
   border-radius: 10px;
@@ -96,18 +95,18 @@ button:active {
 }
 
 h1 { margin-bottom: 5px; color: var(--primary)}
-.Outputcontainer__title {font-size: 24px; height:32px}
-.Header__text { font-style: italic; color: #94a3b8; margin-bottom: 10px; min-height: 40px; }
+.outputContainerTitle {font-size: 24px; height:32px}
+.headerText { font-style: italic; color: #94a3b8; margin-bottom: 10px; min-height: 40px; }
 
-.Inputcontainer__container.container--input { display: flex; flex-direction: column }
-.Inputcontainer__container.container--button { display: flex; gap: 5px; margin-top: 10px; }
+.inputContainerContainer.containerInput { display: flex; flex-direction: column }
+.inputContainerContainer.containerButton { display: flex; gap: 5px; margin-top: 10px; }
 
-.Outputcontainer__container {
+.outputContainerContainer {
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
 }
 
-.Outputcontainer__task {
+.outputContainerTask {
   max-width: 450px;
   height: auto;
   background-color: #1f2833;
@@ -118,8 +117,8 @@ h1 { margin-bottom: 5px; color: var(--primary)}
   display: flex;
   flex-direction: column;
 }
-.Outputcontainer__container.container--button { display: flex; gap: 5px;   flex-direction: row; justify-content: right;  height:32px}
+.outputContainerContainer.containerButton { display: flex; gap: 5px;   flex-direction: row; justify-content: right;  height:32px}
 
-.Outputcontainer__button {width: 32px; height:32px; padding:8px 8px}
-.Outputcontainer__text {height: 24px; font-size:18px}
+.outputContainerButton {width: 32px; height:32px; padding:8px 8px}
+.outputContainerText {height: 24px; font-size:18px}
 </style>
